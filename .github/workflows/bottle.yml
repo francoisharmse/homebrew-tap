@@ -13,7 +13,7 @@ permissions:
 jobs:
   bottle:
     # oldest available arm64 runner: bottles built on an older macOS pour fine on newer ones
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
