@@ -121,6 +121,9 @@ class Calweave < Formula
   end
 
   def install
+    # pyobjc resources compile C extensions; they must build against the CLT SDK,
+    # not whatever Xcode beta xcode-select happens to point at
+    ENV["DEVELOPER_DIR"] = "/Library/Developer/CommandLineTools" if File.directory?("/Library/Developer/CommandLineTools")
     virtualenv_install_with_resources
   end
 
