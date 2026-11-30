@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "calcombine tag to bottle (e.g. v0.0.12)"
+        description: "calweave tag to bottle (e.g. v0.0.12)"
         required: true
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
           TAG="${{ inputs.version }}"
           VER="${TAG#v}"
           echo "ver=$VER" >> "$GITHUB_OUTPUT"
-          SHA=$(curl -sL "https://github.com/francoisharmse/calcombine/archive/refs/tags/${TAG}.tar.gz" | shasum -a 256 | cut -d' ' -f1)
+          SHA=$(curl -sL "https://github.com/francoisharmse/calweave/archive/refs/tags/${TAG}.tar.gz" | shasum -a 256 | cut -d' ' -f1)
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
       - name: Point formula at the new release
@@ -34,10 +34,10 @@ jobs:
           tag, sha = sys.argv[1], sys.argv[2]
           f = "Formula/calweave.rb"
           s = open(f).read()
-          s = re.sub(r'url "https://github\.com/francoisharmse/calcombine/archive/refs/tags/v[^"]+"',
-                     f'url "https://github.com/francoisharmse/calcombine/archive/refs/tags/{tag}.tar.gz"', s)
+          s = re.sub(r'url "https://github\.com/francoisharmse/calweave/archive/refs/tags/v[^"]+"',
+                     f'url "https://github.com/francoisharmse/calweave/archive/refs/tags/{tag}.tar.gz"', s)
           s = re.sub(r'(^\s+sha256 ")[0-9a-f]{64}(")', r'\g<1>' + sha + r'\g<2>', s, count=1, flags=re.M)
-          s = re.sub(r'https://github\.com/francoisharmse/calcombine/releases/download/v[0-9.]+',
+          s = re.sub(r'https://github\.com/francoisharmse/calweave/releases/download/v[0-9.]+',
                      f'https://github.com/francoisharmse/homebrew-tap/releases/download/{tag}', s)
           open(f, "w").write(s)
           PYEOF

@@ -3,7 +3,7 @@ class Calweave < Formula
 
   desc "One local, read-only week view of all your calendars on macOS"
   homepage "https://github.com/francoisharmse/CalWeave"
-  url "https://github.com/francoisharmse/calcombine/archive/refs/tags/v0.0.11.tar.gz"
+  url "https://github.com/francoisharmse/calweave/archive/refs/tags/v0.0.11.tar.gz"
   sha256 "e437851ff540b430e255b076b5a078187ae3eeac5ec9581dfc091dc9d193c4cf"
   license "MIT"
 
