@@ -7,6 +7,12 @@ class Calweave < Formula
   sha256 "8d3f404e14e589db20006c72b75996d966ea861fd9bfef859e6e268bbadc3498"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/francoisharmse/calcombine/releases/download/v0.0.3"
+    rebuild 1
+    sha256 cellar: :any, arm64_tahoe: "cd622cc709fdb921de981a3f4ee20e3aa85c392273f2bb7502bf003ead929cfd"
+  end
+
   depends_on :macos
   depends_on "python@3.13"
 
