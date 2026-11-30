@@ -10,7 +10,7 @@ class Calweave < Formula
   bottle do
     root_url "https://github.com/francoisharmse/calcombine/releases/download/v0.0.11"
     rebuild 1
-    sha256 cellar: :any, arm64_tahoe: "f6ad06d93cf81a6f982487844e515807700e29a34ac3b67835fe141a2310bea2"
+    sha256 cellar: :any, arm64_sequoia: "b86456ff2dceeed6c7a189cdd70f11e9d1d608dcc7fb4b10d955bc58ac792075"
   end
 
   depends_on :macos
