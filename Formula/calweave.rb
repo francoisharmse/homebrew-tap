@@ -8,7 +8,7 @@ class Calweave < Formula
   license "MIT"
 
   bottle do
-    root_url "https://github.com/francoisharmse/calcombine/releases/download/v0.0.11"
+    root_url "https://github.com/francoisharmse/homebrew-tap/releases/download/v0.0.11"
     rebuild 1
     sha256 cellar: :any, arm64_sequoia: "b86456ff2dceeed6c7a189cdd70f11e9d1d608dcc7fb4b10d955bc58ac792075"
   end
