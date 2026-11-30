@@ -3,14 +3,14 @@ class Calweave < Formula
 
   desc "One local, read-only week view of all your calendars on macOS"
   homepage "https://github.com/francoisharmse/CalWeave"
-  url "https://github.com/francoisharmse/calcombine/archive/refs/tags/v0.0.8.tar.gz"
-  sha256 "e7dcf6e2d506b984159d3ee3e2d0bdf90aa4a6ed184dbf242c76dcceede43821"
+  url "https://github.com/francoisharmse/calcombine/archive/refs/tags/v0.0.9.tar.gz"
+  sha256 "115d4379de6837a25415b105f5b94171ce1a5b9528ffc4c97952679658bb68c7"
   license "MIT"
 
   bottle do
-    root_url "https://github.com/francoisharmse/calcombine/releases/download/v0.0.8"
+    root_url "https://github.com/francoisharmse/calcombine/releases/download/v0.0.9"
     rebuild 1
-    sha256 cellar: :any, arm64_tahoe: "333ac0655f6c4c73a570d034f4266356cf0879c18b64d98b2dfc473ddbb71584"
+    sha256 cellar: :any, arm64_tahoe: "a50c709ffd7c1736041843c7380e23e7836c41848c927cbe0280bfaa263b5135"
   end
 
   depends_on :macos
@@ -145,13 +145,17 @@ class Calweave < Formula
   def caveats
     <<~EOS
       To install the menu bar app (starts the dashboard server and can run at login):
-        calendar-agenda-app install
+        calweave-app install
 
       On first run macOS asks for Calendar access and Accessibility for
       "CalWeave" - grant both if you use browser calendars.
 
       Or run the dashboard only, without the app:
-        calendar-agenda --serve   then open http://127.0.0.1:8765/
+        calweave --serve   then open http://127.0.0.1:8765/
+
+      To fully uninstall (the app is not removed by brew uninstall):
+        calweave-app uninstall --remove-app
+        brew uninstall calweave
     EOS
   end
 
