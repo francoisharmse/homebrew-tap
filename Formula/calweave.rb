@@ -3,14 +3,14 @@ class Calweave < Formula
 
   desc "One local, read-only week view of all your calendars on macOS"
   homepage "https://github.com/francoisharmse/CalWeave"
-  url "https://github.com/francoisharmse/calcombine/archive/refs/tags/v0.0.4.tar.gz"
-  sha256 "2a2a96860ceca7ce6288981c35aa3003eeddb58f7d114fe4025695f648d531ff"
+  url "https://github.com/francoisharmse/calcombine/archive/refs/tags/v0.0.5.tar.gz"
+  sha256 "4354cc1d7133785a687aaff1ec0e0f14119bba7121132971a12cb69614a14254"
   license "MIT"
 
   bottle do
-    root_url "https://github.com/francoisharmse/calcombine/releases/download/v0.0.4"
+    root_url "https://github.com/francoisharmse/calcombine/releases/download/v0.0.5"
     rebuild 1
-    sha256 cellar: :any, arm64_tahoe: "0069c8f9ff9bb9f8bb25955073a6ce7c0f47f4e29ae082761891f09d4fe7cc3c"
+    sha256 cellar: :any, arm64_tahoe: "9341f2a374c434e23a2b0e6ae7ef742c8bcaed20c176557097a7b44cd121683e"
   end
 
   depends_on :macos
