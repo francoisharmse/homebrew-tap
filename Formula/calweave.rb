@@ -3,8 +3,8 @@ class Calweave < Formula
 
   desc "One local, read-only week view of all your calendars on macOS"
   homepage "https://github.com/francoisharmse/CalWeave"
-  url "https://github.com/francoisharmse/calcombine/archive/refs/tags/v0.0.1.tar.gz"
-  sha256 "3a3f897151b8eb6f884f5f75af75c5b0468b52168c0c19e2e85f9549b2fce919"
+  url "https://github.com/francoisharmse/calcombine/archive/refs/tags/v0.0.2.tar.gz"
+  sha256 "PLACEHOLDER_REPLACE_WITH_TARBALL_SHA256"
   license "MIT"
 
   depends_on :macos
@@ -13,6 +13,11 @@ class Calweave < Formula
   resource "PyYAML" do
     url "https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4/pyyaml-6.0.4.tar.gz"
     sha256 "e24bf71af8a432d7808fabff134d38dfe16d3cbb41f2873bb4b1e42422de0a1a"
+  end
+
+  resource "bottle" do
+    url "https://files.pythonhosted.org/packages/cb/b3/cf9aa592b30d1cea2de9da692a527666df4ede5d6839cbc8b9ccd395bb76/bottle-0.13.5.tar.gz"
+    sha256 "1c19bde4f7a8ec51d797cc01686c2f410d7d9cba694b000a1e99d1facf9d548f"
   end
 
   resource "click" do
@@ -55,9 +60,34 @@ class Calweave < Formula
     sha256 "08ac31f4193e8f433cadc53d4e3681cc39021c5846de75424a317e51d20885b1"
   end
 
+  resource "proxy-tools" do
+    url "https://files.pythonhosted.org/packages/f2/cf/77d3e19b7fabd03895caca7857ef51e4c409e0ca6b37ee6e9f7daa50b642/proxy_tools-0.1.0.tar.gz"
+    sha256 "ccb3751f529c047e2d8a58440d86b205303cf0fe8146f784d1cbcd94f0a28010"
+  end
+
+  resource "pyobjc-framework-Security" do
+    url "https://files.pythonhosted.org/packages/66/6f/1649b7e0a80badecbe659cdb4bd5dc64716211dd359a296e4e77300a10a6/pyobjc_framework_security-13.1.tar.gz"
+    sha256 "69e1eeadf65888a12e874290a1fc9d856aa61316fb12ac12586ea71e7eaa1137"
+  end
+
+  resource "pyobjc-framework-UniformTypeIdentifiers" do
+    url "https://files.pythonhosted.org/packages/c0/e7/bec848be91687c4beb3512b3b334448a164948db28b237719927ee63de1e/pyobjc_framework_uniformtypeidentifiers-13.1.tar.gz"
+    sha256 "a2d8c9e94528dda9e6b95b1a1fd407c8ce33092b5ed7df869a634cdb82889d1a"
+  end
+
+  resource "pyobjc-framework-WebKit" do
+    url "https://files.pythonhosted.org/packages/53/31/d14f9ce1d181689149ecf9a642388babbe18cda0441d5b664a54384eb01e/pyobjc_framework_webkit-13.1.tar.gz"
+    sha256 "39b49423b237edf81c08d419095e3c40ca90641c57a88bf00488e52687e4a1f5"
+  end
+
   resource "python-dateutil" do
     url "https://files.pythonhosted.org/packages/66/c0/0c8b6ad9f17a802ee498c46e004a0eb49bc148f2fd230864601a86dcf6db/python-dateutil-2.9.0.post0.tar.gz"
     sha256 "37dd54208da7e1cd875388217d5e00ebd4179249f90fb72437e91a35459a0ad3"
+  end
+
+  resource "pywebview" do
+    url "https://files.pythonhosted.org/packages/59/4a/05307135dafba67778669d194bd1a3822a7685ec9ee8a6d7e70856c1a551/pywebview-6.2.1.tar.gz"
+    sha256 "71b7136752e40824655304d938efb62014218d1a90bd8e87e1cbdb1ce9c466af"
   end
 
   resource "recurring-ical-events" do
@@ -73,6 +103,11 @@ class Calweave < Formula
   resource "six" do
     url "https://files.pythonhosted.org/packages/94/e7/b2c673351809dca68a0e064b6af791aa332cf192da575fd474ed7d6f16a2/six-1.17.0.tar.gz"
     sha256 "ff70335d468e7eb6ec65b95b99d3a2836546063f63acc5171de367e834932a81"
+  end
+
+  resource "typing_extensions" do
+    url "https://files.pythonhosted.org/packages/f6/cc/6253133b5bb138fc3306cebfbda2c520f545d36b5be2c7255cc528bb45d6/typing_extensions-4.16.0.tar.gz"
+    sha256 "dc983d19a509c94dba722ee6abd33940f7c05a89e243c47e907eb4db6f1a43e5"
   end
 
   resource "tzdata" do
@@ -91,11 +126,14 @@ class Calweave < Formula
 
   def caveats
     <<~EOS
-      CalWeave reads your Apple Calendar via EventKit. On first run macOS will
-      ask for Calendar permission - grant it for your terminal or the app.
+      To install the menu bar app (starts the dashboard server and can run at login):
+        calendar-agenda-app install
 
-      Start the menu bar app with:
-        calendar-agenda-menubar
+      On first run macOS asks for Calendar access and Accessibility for
+      "Calendar Agenda" - grant both if you use browser calendars.
+
+      Or run the dashboard only, without the app:
+        calendar-agenda --serve   then open http://127.0.0.1:8765/
     EOS
   end
 
