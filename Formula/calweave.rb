@@ -142,7 +142,7 @@ class Calweave < Formula
         calendar-agenda-app install
 
       On first run macOS asks for Calendar access and Accessibility for
-      "Calendar Agenda" - grant both if you use browser calendars.
+      "CalWeave" - grant both if you use browser calendars.
 
       Or run the dashboard only, without the app:
         calendar-agenda --serve   then open http://127.0.0.1:8765/
