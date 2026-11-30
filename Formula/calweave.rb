@@ -123,8 +123,17 @@ class Calweave < Formula
   def install
     # pyobjc resources compile C extensions; they must build against the CLT SDK,
     # not whatever Xcode beta xcode-select happens to point at
-    ENV["DEVELOPER_DIR"] = "/Library/Developer/CommandLineTools" if File.directory?("/Library/Developer/CommandLineTools")
+    clt = "/Library/Developer/CommandLineTools"
+    ENV["DEVELOPER_DIR"] = clt if File.directory?(clt)
     virtualenv_install_with_resources
+
+    # the code locates its web assets relative to its own files (site-packages here)
+    site = libexec/Language::Python.site_packages("python3.13")
+    site.install "dashboard.html", "help.html", "config.example.yaml"
+    if File.directory?("assets")
+      (site/"assets").mkpath
+      (site/"assets").install Dir["assets/*"]
+    end
   end
 
   def caveats
