@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: bottle
+  cancel-in-progress: false
+
 jobs:
   bottle:
     # oldest available arm64 runner: bottles built on an older macOS pour fine on newer ones
@@ -87,7 +91,24 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Formula/calweave.rb
-          git commit -m "calweave ${{ steps.src.outputs.ver }} + bottle (${{ runner.os }})"
-          git pull --rebase
-          git push
+          # The formula rewrite is deterministic, so never rebase/merge: reset to
+          # latest main, overwrite the file wholesale, and retry on push races.
+          cp Formula/calweave.rb /tmp/calweave.rb.final
+          for i in 1 2 3 4 5 6; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/calweave.rb.final Formula/calweave.rb
+            git add Formula/calweave.rb
+            if git diff --cached --quiet; then
+              echo "Formula already up to date on main, nothing to push"
+              exit 0
+            fi
+            git commit -m "calweave ${{ steps.src.outputs.ver }} + bottle (${{ runner.os }})"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push raced, retrying (attempt $i)"
+            sleep $((i * 5))
+          done
+          echo "failed to push formula after retries"
+          exit 1
