@@ -27,7 +27,11 @@ jobs:
           TAG="${{ inputs.version }}"
           VER="${TAG#v}"
           echo "ver=$VER" >> "$GITHUB_OUTPUT"
-          SHA=$(curl -sL "https://github.com/francoisharmse/calweave/archive/refs/tags/${TAG}.tar.gz" | shasum -a 256 | cut -d' ' -f1)
+          SHA=$(curl -fsSL "https://github.com/francoisharmse/calweave/archive/refs/tags/${TAG}.tar.gz" | shasum -a 256 | cut -d' ' -f1)
+          if ! printf '%s' "$SHA" | grep -qE '^[0-9a-f]{64}$'; then
+            echo "source sha256 malformed ('$SHA') - does tag $TAG exist in francoisharmse/calweave?"
+            exit 1
+          fi
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
 
       - name: Point formula at the new release
@@ -43,6 +47,8 @@ jobs:
           s = re.sub(r'(^\s+sha256 ")[0-9a-f]{64}(")', r'\g<1>' + sha + r'\g<2>', s, count=1, flags=re.M)
           s = re.sub(r'root_url "https://github\.com/francoisharmse/[^/]+/releases/download/v[^"]+"',
                      f'root_url "https://github.com/francoisharmse/homebrew-tap/releases/download/{tag}"', s)
+          if f'archive/refs/tags/{tag}.tar.gz' not in s or sha not in s:
+              sys.exit("formula rewrite did not land; refusing to write")
           open(f, "w").write(s)
           PYEOF
 
@@ -92,6 +98,11 @@ jobs:
           python3 - "$SHA" "$OS_TAG" <<'PYEOF'
           import re, sys
           sha, os_tag = sys.argv[1], sys.argv[2]
+          # never let malformed input anywhere near the formula
+          if not re.fullmatch(r'[0-9a-f]{64}', sha):
+              sys.exit(f"bad sha256: {sha!r}")
+          if not re.fullmatch(r'[a-z0-9_]+', os_tag):
+              sys.exit(f"bad os tag: {os_tag!r}")
           f = "Formula/calweave.rb"
           s = open(f).read()
           # replace or insert the sha line for this os tag in the bottle block
@@ -103,9 +114,25 @@ jobs:
               # different os tag present: add this one alongside
               s = re.sub(r'( +sha256 cellar: :any, [a-z0-9_]+: "[0-9a-f]{64}"\n)',
                          r'\g<1>' + '    ' + replacement + '\n', s, count=1)
+          else:
+              sys.exit("no bottle sha256 line found in formula; refusing to write")
+          if replacement not in s:
+              sys.exit("substitution did not land; refusing to write")
           open(f, "w").write(s)
           PYEOF
           cat Formula/calweave.rb | sed -n '/bottle do/,/end/p'
+
+      - name: Validate formula before pushing
+        run: |
+          # syntax-check exactly what users' brew will parse; a corrupt formula
+          # breaks installs for everyone, so never push one
+          ruby -c Formula/calweave.rb
+          # stronger check: load it the way brew does (catches DSL-level breakage)
+          brew tap-new --no-git ci/validate-tap 2>/dev/null || true
+          cp Formula/calweave.rb "$(brew --repository ci/validate-tap)/Formula/calweave.rb"
+          # untrusted taps are silently skipped by readall - trust first or the gate is a no-op
+          brew trust ci/validate-tap
+          brew readall ci/validate-tap
 
       - name: Commit and push formula
         run: |
