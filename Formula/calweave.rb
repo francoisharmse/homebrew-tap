@@ -2,20 +2,15 @@ class Calweave < Formula
   include Language::Python::Virtualenv
 
   desc "One local, read-only week view of all your calendars on macOS"
-  homepage "https://github.com/francoisharmse/CalWeave"
+  homepage "https://github.com/francoisharmse/calweave"
   url "https://github.com/francoisharmse/calweave/archive/refs/tags/v0.0.12.tar.gz"
   sha256 "dcfd96ba9be489ef4aee6f30386274cac0f28d2053ab82b5c0ec55bbd88fdb23"
   license "MIT"
 
   bottle do
-    root_url "https://github.com/francoisharmse/homebrew-tap/releases/download/v0.0.11"
+    root_url "https://github.com/francoisharmse/homebrew-tap/releases/download/v0.0.12"
     rebuild 1
-    sha256 cellar: :any, arm64_sequoia: "0a5e4bbd71f10834d8ce20e022b66f69521c11c712bd770cdb9fd66ba01f0945"
-    sha256 cellar: :any, calweave--0.0.3.arm64_tahoe.bottle.1.tar.gz
-arm64_sequoia
-arm64_tahoe: "cd622cc709fdb921de981a3f4ee20e3aa85c392273f2bb7502bf003ead929cfd
-97eb6a00c9a7b509aab86195f524c0f530c070851c88fb93474063ce4053ac71
-cd622cc709fdb921de981a3f4ee20e3aa85c392273f2bb7502bf003ead929cfd"
+    sha256 cellar: :any, arm64_sequoia: "97eb6a00c9a7b509aab86195f524c0f530c070851c88fb93474063ce4053ac71"
   end
 
   depends_on :macos

@@ -1,6 +1,6 @@
 # homebrew-tap
 
-Homebrew tap for [CalWeave](https://github.com/francoisharmse/calcombine).
+Homebrew tap for [CalWeave](https://github.com/francoisharmse/calweave).
 
 ## Users
 
@@ -15,8 +15,10 @@ installed without any toolchain.
 
 ## Releasing a new version (maintainer)
 
-1. In `calcombine`: commit, push, `git tag vX.Y.Z && git push origin vX.Y.Z`
-2. Run the bottle workflow:
+1. In `calweave`: commit, push, `git tag vX.Y.Z && git push origin vX.Y.Z`
+2. Pushing the tag starts the app repo's release workflow, which dispatches this repo's bottle workflow automatically.
+
+   Manual fallback:
 
    ```bash
    gh workflow run bottle.yml --repo francoisharmse/homebrew-tap -f version=vX.Y.Z

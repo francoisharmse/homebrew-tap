@@ -41,8 +41,8 @@ jobs:
           s = re.sub(r'url "https://github\.com/francoisharmse/calweave/archive/refs/tags/v[^"]+"',
                      f'url "https://github.com/francoisharmse/calweave/archive/refs/tags/{tag}.tar.gz"', s)
           s = re.sub(r'(^\s+sha256 ")[0-9a-f]{64}(")', r'\g<1>' + sha + r'\g<2>', s, count=1, flags=re.M)
-          s = re.sub(r'https://github\.com/francoisharmse/calweave/releases/download/v[0-9.]+',
-                     f'https://github.com/francoisharmse/homebrew-tap/releases/download/{tag}', s)
+          s = re.sub(r'root_url "https://github\.com/francoisharmse/[^/]+/releases/download/v[^"]+"',
+                     f'root_url "https://github.com/francoisharmse/homebrew-tap/releases/download/{tag}"', s)
           open(f, "w").write(s)
           PYEOF
 
@@ -59,16 +59,36 @@ jobs:
         run: |
           VER="${{ steps.src.outputs.ver }}"
           TAG="${{ inputs.version }}"
-          FILE=$(ls calweave--*.bottle.tar.gz | head -1)
+          FILE=""
+          for f in calweave--"$VER".*.bottle.tar.gz; do
+            if [ -e "$f" ]; then
+              FILE="$f"
+              break
+            fi
+          done
+          if [ -z "$FILE" ]; then
+            echo "built bottle not found for $VER"
+            exit 1
+          fi
           RENAMED=$(echo "$FILE" | sed 's/calweave--/calweave-/; s/\.bottle\.tar\.gz/.bottle.1.tar.gz/')
           mv "$FILE" "$RENAMED"
+          echo "bottle_file=$RENAMED" >> "$GITHUB_ENV"
           gh release create "$TAG" "$RENAMED" --title "$TAG" --notes "Bottle for calweave $VER" 2>/dev/null \
             || gh release upload "$TAG" "$RENAMED" --clobber
 
       - name: Update bottle block in formula
         run: |
-          SHA=$(shasum -a 256 calweave-*.bottle.1.tar.gz | cut -d' ' -f1)
-          OS_TAG=$(ls calweave-*.bottle.1.tar.gz | sed -E 's/calweave-[0-9.]+\.([a-z0-9_]+)\.bottle.*/\1/')
+          FILE="$bottle_file"
+          if [ ! -f "$FILE" ]; then
+            echo "uploaded bottle file missing: $FILE"
+            exit 1
+          fi
+          SHA=$(shasum -a 256 "$FILE" | cut -d' ' -f1)
+          OS_TAG=$(printf '%s\n' "$FILE" | sed -E 's/^calweave-[0-9.]+\.([a-z0-9_]+)\.bottle\.1\.tar\.gz$/\1/')
+          if [ -z "$OS_TAG" ] || [ "$OS_TAG" = "$FILE" ]; then
+            echo "could not determine bottle OS tag from $FILE"
+            exit 1
+          fi
           python3 - "$SHA" "$OS_TAG" <<'PYEOF'
           import re, sys
           sha, os_tag = sys.argv[1], sys.argv[2]
